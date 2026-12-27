@@ -8,7 +8,7 @@
 A clean Kivy GUI for **atproxy** on rooted Android devices. It runs the
 bundled ARM64 atproxy binary as root, applies iptables REDIRECT rules for
 the apps you select, and relays their TCP traffic to your upstream
-SOCKS5/HTTP proxy â€” with multi-app support, persistent settings, and live
+SOCKS5/HTTP proxy — with multi-app support, persistent settings, and live
 logs.
 
 **First public release: v1.0.0**
@@ -102,38 +102,38 @@ from unknown sources).
 
 After installing, open the app and grant **Superuser** permission to
 **atproxy GUI** in your root manager (KernelSU / Magisk), then tap
-**Test root** â€” the log should show `uid=0` and
+**Test root** — the log should show `uid=0` and
 `SUCCESS: root access confirmed`.
 
 ## Usage
 
-- **Upstream proxy + scheme spinner** â€” enter `host:port` and choose
+- **Upstream proxy + scheme spinner** — enter `host:port` and choose
   `socks5://` or `http://`; a full URL typed with its own scheme is
   respected as-is. The URL is validated (scheme, host, port) before
   starting.
-- **Target apps** â€” type a package name or numeric UID and tap **Add app**,
+- **Target apps** — type a package name or numeric UID and tap **Add app**,
   or tap **Pick installed apps** to multi-select from `pm list packages`
   with a live search box. Each added app has a **Remove** button.
-- **Start atproxy / Stop atproxy** â€” installs and runs the bundled binary
+- **Start atproxy / Stop atproxy** — installs and runs the bundled binary
   as root; its log is tailed into the GUI log area.
-- **Apply iptables rules / Clear iptables rules** â€” adds/removes REDIRECT
-  rules for all target apps (ports 443 and 80 â†’ 8118). If any package fails
+- **Apply iptables rules / Clear iptables rules** — adds/removes REDIRECT
+  rules for all target apps (ports 443 and 80 → 8118). If any package fails
   to resolve, the whole apply is aborted so no partial rules are left.
-- **Test root** â€” runs `su -c "id"` (tries `/system/bin/su`, then
+- **Test root** — runs `su -c "id"` (tries `/system/bin/su`, then
   `/system/xbin/su`) and verifies `uid=0`.
-- **Persistent settings** â€” the proxy, scheme, target app list, and recent
+- **Persistent settings** — the proxy, scheme, target app list, and recent
   log history are saved in the app's private `user_data_dir`
   (`config.json` and `last_log.txt`) and restored on startup.
-- **About / Support** â€” shows the app version, author, and clickable links
+- **About / Support** — shows the app version, author, and clickable links
   to the project, issue tracker, and upstream atproxy.
-- **Clear log** â€” clears the on-screen log and the saved log history.
+- **Clear log** — clears the on-screen log and the saved log history.
 
 ## Credits / Acknowledgments
 
-- **[tonghuaroot/atproxy](https://github.com/tonghuaroot/atproxy)** â€” the
+- **[tonghuaroot/atproxy](https://github.com/tonghuaroot/atproxy)** — the
   upstream atproxy binary that performs the transparent TCP-to-SOCKS5 relay.
   Bundled unmodified under the MIT License. See [NOTICE](NOTICE).
-- **[@Reza8181](https://github.com/Reza8181)** â€” atproxy GUI author.
+- **[@Reza8181](https://github.com/Reza8181)** — atproxy GUI author.
 - Built with [Kivy](https://kivy.org/) and
   [python-for-android](https://github.com/kivy/python-for-android) /
   [Buildozer](https://github.com/kivy/buildozer).
@@ -148,7 +148,7 @@ rules and stop atproxy when you are done.
 
 ## License
 
-This project is licensed under the **MIT License** â€” see [LICENSE](LICENSE).
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE).
 
 Bundled atproxy binary from
 [https://github.com/tonghuaroot/atproxy](https://github.com/tonghuaroot/atproxy),
