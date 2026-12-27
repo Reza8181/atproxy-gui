@@ -1,0 +1,260 @@
+# atproxy GUI layout (Kivy language)
+# Portrait-friendly layout: header, inputs, multi-app list, buttons,
+# scrollable log area.
+
+<Label>:
+    # Default label color for readability on a dark background.
+    color: 0.92, 0.92, 0.92, 1
+
+<TextInput>:
+    # Shared styling for input fields.
+    multiline: False
+    write_tab: False
+    size_hint_y: None
+    height: "42dp"
+    padding: [10, 10]
+    background_color: 0.18, 0.18, 0.20, 1
+    foreground_color: 0.95, 0.95, 0.95, 1
+    hint_text_color: 0.55, 0.55, 0.58, 1
+    cursor_color: 0.95, 0.95, 0.95, 1
+
+<StyledButton@Button>:
+    # Shared styling for action buttons.
+    size_hint_y: None
+    height: "46dp"
+    background_normal: ""
+    background_down: ""
+    background_color: 0.20, 0.42, 0.72, 1
+    color: 1, 1, 1, 1
+    bold: True
+    font_size: "14sp"
+
+# One row in the target-app list: app name + Remove button.
+<AppRow>:
+    orientation: "horizontal"
+    size_hint_y: None
+    height: "38dp"
+    spacing: 8
+    Label:
+        text: root.app_name
+        halign: "left"
+        valign: "middle"
+        text_size: self.size
+        font_size: "13sp"
+    Button:
+        text: "Remove"
+        size_hint_x: None
+        width: "84dp"
+        background_normal: ""
+        background_down: ""
+        background_color: 0.55, 0.18, 0.18, 1
+        color: 1, 1, 1, 1
+        font_size: "12sp"
+        on_release: app.on_remove_app(root.app_name)
+
+BoxLayout:
+    orientation: "vertical"
+    padding: [12, 10, 12, 10]
+    spacing: 8
+    canvas.before:
+        Color:
+            rgba: 0.10, 0.10, 0.12, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    # ---------------- Header ----------------
+    Label:
+        text: "atproxy GUI"
+        size_hint_y: None
+        height: "34dp"
+        font_size: "22sp"
+        bold: True
+        color: 0.35, 0.72, 1, 1
+
+    Label:
+        id: status_label
+        text: "Status: " + app.status_text
+        size_hint_y: None
+        height: "20dp"
+        font_size: "12sp"
+        color: 0.75, 0.75, 0.78, 1
+
+    # ---------------- Upstream proxy ----------------
+    Label:
+        text: "Upstream proxy"
+        size_hint_y: None
+        height: "20dp"
+        font_size: "12sp"
+        halign: "left"
+        text_size: self.size
+        color: 0.80, 0.80, 0.84, 1
+
+    # Proxy input + scheme selector (socks5:// or http://)
+    BoxLayout:
+        orientation: "horizontal"
+        size_hint_y: None
+        height: "42dp"
+        spacing: 8
+
+        TextInput:
+            id: proxy_input
+            hint_text: "192.168.1.x:7897"
+            input_type: "url"
+
+        Spinner:
+            id: proxy_scheme
+            text: "socks5://"
+            values: ("socks5://", "http://")
+            size_hint_x: None
+            size_hint_y: None
+            width: "118dp"
+            height: "42dp"
+            background_normal: ""
+            background_down: ""
+            background_color: 0.20, 0.42, 0.72, 1
+            color: 1, 1, 1, 1
+            font_size: "13sp"
+
+    # ---------------- Target apps (multi-app) ----------------
+    Label:
+        text: "Target apps (package name or UID)"
+        size_hint_y: None
+        height: "20dp"
+        font_size: "12sp"
+        halign: "left"
+        text_size: self.size
+        color: 0.80, 0.80, 0.84, 1
+
+    # Input + Add app row
+    BoxLayout:
+        orientation: "horizontal"
+        size_hint_y: None
+        height: "42dp"
+        spacing: 8
+
+        TextInput:
+            id: target_input
+            hint_text: "e.g. org.telegram.messenger or 10123"
+
+        StyledButton:
+            text: "Add app"
+            size_hint_x: None
+            width: "96dp"
+            on_release: app.on_add_app()
+
+    # Optional picker: list installed packages via pm list packages
+    StyledButton:
+        text: "Pick installed apps"
+        height: "36dp"
+        background_color: 0.30, 0.30, 0.34, 1
+        font_size: "13sp"
+        on_release: app.on_pick_apps()
+
+    # Visible list of added apps (each row has a Remove button)
+    ScrollView:
+        size_hint_y: None
+        height: "92dp"
+        bar_width: "6dp"
+        do_scroll_x: False
+        canvas.before:
+            Color:
+                rgba: 0.06, 0.06, 0.08, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            id: app_list_box
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            spacing: 4
+            padding: [6, 4]
+
+    # ---------------- Buttons ----------------
+    GridLayout:
+        cols: 2
+        spacing: 8
+        size_hint_y: None
+        height: self.minimum_height
+
+        StyledButton:
+            text: "Start atproxy"
+            on_release: app.on_start_atproxy()
+
+        StyledButton:
+            text: "Stop atproxy"
+            on_release: app.on_stop_atproxy()
+
+        StyledButton:
+            text: "Apply iptables rules"
+            on_release: app.on_apply_iptables()
+
+        StyledButton:
+            text: "Clear iptables rules"
+            on_release: app.on_clear_iptables()
+
+    # ---------------- su verification test ----------------
+    StyledButton:
+        id: test_root_button
+        text: "Test root"
+        height: "40dp"
+        background_color: 0.55, 0.36, 0.12, 1
+        on_release: app.on_test_root()
+
+    # ---------------- Log / status area ----------------
+    Label:
+        text: "Log / status"
+        size_hint_y: None
+        height: "20dp"
+        font_size: "12sp"
+        halign: "left"
+        text_size: self.size
+        color: 0.80, 0.80, 0.84, 1
+
+    ScrollView:
+        id: log_scroll
+        size_hint: 1, 1
+        bar_width: "8dp"
+        do_scroll_x: False
+        canvas.before:
+            Color:
+                rgba: 0.06, 0.06, 0.08, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            id: log_label
+            text: ""
+            size_hint_y: None
+            size_hint_x: 1
+            height: self.texture_size[1] + 20
+            text_size: self.width - 20, None
+            padding: [10, 10]
+            halign: "left"
+            valign: "top"
+            font_size: "12sp"
+            color: 0.85, 0.90, 0.85, 1
+
+    # Bottom helper row: Clear log + About / Support.
+    BoxLayout:
+        orientation: "horizontal"
+        size_hint_y: None
+        height: "36dp"
+        spacing: 8
+
+        StyledButton:
+            text: "Clear log"
+            height: "36dp"
+            background_color: 0.30, 0.30, 0.34, 1
+            font_size: "13sp"
+            on_release: app.on_clear_log()
+
+        StyledButton:
+            text: "About / Support"
+            height: "36dp"
+            background_color: 0.30, 0.30, 0.34, 1
+            font_size: "13sp"
+            on_release: app.on_about()

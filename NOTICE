@@ -1,0 +1,14 @@
+atproxy GUI
+Copyright (c) 2026 Reza8181
+Licensed under the MIT License (see LICENSE).
+
+This project bundles a pre-built ARM64 binary of atproxy:
+
+  atproxy
+  https://github.com/tonghuaroot/atproxy
+  MIT License
+  Copyright (c) tonghuaroot
+
+The bundled binary is located at bin/atproxy and is redistributed unmodified
+under the terms of the MIT License. See the upstream repository for the
+corresponding source code and license text.

@@ -1,0 +1,25 @@
+# Buildozer / python-for-android build artifacts
+.buildozer/
+bin/*
+!bin/atproxy
+*.apk
+
+# Python bytecode / caches / packaging
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+venv/
+.venv/
+
+# Runtime files (created in user_data_dir on device)
+*.log
+last_log.txt
+config.json
+
+# Local test scripts
+_smoke_*.py
+
+# OS junk
+.DS_Store
+Thumbs.db
