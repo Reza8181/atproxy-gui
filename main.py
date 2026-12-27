@@ -190,11 +190,19 @@ class AppRow(BoxLayout):
     app_name = StringProperty("")
 
 
+class AboutPopup(Popup):
+    """About / Support popup (layout defined declaratively in atproxy.kv)."""
+    pass
+
+
 class AtproxyGuiApp(App):
     """Main Kivy application class."""
 
     # Status text shown in the header (bound to the .kv file).
     status_text = StringProperty("Idle")
+
+    # App version exposed to the .kv layout (About popup).
+    app_version = StringProperty(APP_VERSION)
 
     def build(self):
         self.title = "atproxy GUI"
@@ -921,68 +929,14 @@ class AtproxyGuiApp(App):
     # ------------------------------------------------------------------
     # About / Support popup
     # ------------------------------------------------------------------
+    def on_open_url(self, url):
+        """Open a URL from the About popup (logs an error if it fails)."""
+        if not open_url(url):
+            self.log("ERROR: could not open URL: {}".format(url))
+
     def on_about(self):
-        """Show the About / Support popup with clickable project links."""
-        content = BoxLayout(orientation="vertical", spacing=8, padding=12)
-
-        def add_label(text, **kwargs):
-            lbl = Label(text=text, size_hint_y=None, halign="left",
-                        valign="middle", **kwargs)
-            lbl.bind(size=lambda l, s: setattr(l, "text_size", s))
-            content.add_widget(lbl)
-            return lbl
-
-        add_label("atproxy GUI", height="30dp", font_size="20sp", bold=True,
-                  color=(0.35, 0.72, 1, 1))
-        add_label("Version: {}".format(APP_VERSION), height="22dp",
-                  font_size="13sp")
-        add_label("Author: @Reza8181", height="22dp", font_size="13sp")
-        add_label(
-            "This app wraps atproxy by tonghuaroot. "
-            "atproxy is licensed under MIT.",
-            height="40dp", font_size="12sp", color=(0.80, 0.80, 0.84, 1))
-
-        # Clickable link buttons (jnius Intent on Android, webbrowser fallback).
-        def add_link(label, url):
-            btn = Button(
-                text=label,
-                size_hint_y=None,
-                height="38dp",
-                background_normal="",
-                background_down="",
-                background_color=(0.20, 0.42, 0.72, 1),
-                color=(1, 1, 1, 1),
-                font_size="12sp",
-            )
-            btn.bind(on_release=lambda _b: open_url(url))
-            content.add_widget(btn)
-
-        add_link("GitHub: github.com/Reza8181/atproxy-gui", PROJECT_URL)
-        add_link("Report an Issue", ISSUES_URL)
-        add_link("Upstream atproxy (MIT): github.com/tonghuaroot/atproxy",
-                 UPSTREAM_URL)
-
-        close_btn = Button(
-            text="Close",
-            size_hint_y=None,
-            height="42dp",
-            background_normal="",
-            background_down="",
-            background_color=(0.30, 0.30, 0.34, 1),
-            color=(1, 1, 1, 1),
-            bold=True,
-        )
-        content.add_widget(close_btn)
-
-        popup = Popup(
-            title="About / Support",
-            content=content,
-            size_hint=(0.92, None),
-            height="330dp",
-            auto_dismiss=True,
-        )
-        close_btn.bind(on_release=lambda _b: popup.dismiss())
-        popup.open()
+        """Show the About / Support popup (layout lives in atproxy.kv)."""
+        AboutPopup().open()
 
 
 if __name__ == "__main__":

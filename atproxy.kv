@@ -52,6 +52,100 @@
         font_size: "12sp"
         on_release: app.on_remove_app(root.app_name)
 
+# About / Support popup (empty Popup title bar; our own centered header is
+# inside the content so nothing can overlap).
+<AboutPopup>:
+    title: ""
+    size_hint: 0.92, None
+    height: "500dp"
+    auto_dismiss: True
+    BoxLayout:
+        orientation: "vertical"
+        spacing: "8dp"
+        padding: "16dp", "24dp", "16dp", "16dp"
+
+        Label:
+            text: "atproxy GUI"
+            size_hint_y: None
+            height: "28dp"
+            font_size: "17sp"
+            bold: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        Label:
+            text: "Version: " + app.app_version
+            size_hint_y: None
+            height: "22dp"
+            font_size: "13sp"
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        Label:
+            text: "Author: @Reza8181"
+            size_hint_y: None
+            height: "22dp"
+            font_size: "13sp"
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        Label:
+            text: "This app wraps atproxy by tonghuaroot. atproxy is licensed under MIT."
+            size_hint_y: None
+            height: "56dp"
+            font_size: "12sp"
+            color: 0.80, 0.80, 0.84, 1
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        Button:
+            text: "GitHub: github.com/Reza8181/atproxy-gui"
+            size_hint_y: None
+            height: "40dp"
+            background_normal: ""
+            background_down: ""
+            background_color: 0.20, 0.42, 0.72, 1
+            color: 1, 1, 1, 1
+            font_size: "12sp"
+            on_release: app.on_open_url("https://github.com/Reza8181/atproxy-gui")
+
+        Button:
+            text: "Report an Issue"
+            size_hint_y: None
+            height: "40dp"
+            background_normal: ""
+            background_down: ""
+            background_color: 0.20, 0.42, 0.72, 1
+            color: 1, 1, 1, 1
+            font_size: "12sp"
+            on_release: app.on_open_url("https://github.com/Reza8181/atproxy-gui/issues")
+
+        Button:
+            text: "Upstream atproxy (MIT): github.com/tonghuaroot/atproxy"
+            size_hint_y: None
+            height: "40dp"
+            background_normal: ""
+            background_down: ""
+            background_color: 0.20, 0.42, 0.72, 1
+            color: 1, 1, 1, 1
+            font_size: "12sp"
+            on_release: app.on_open_url("https://github.com/tonghuaroot/atproxy")
+
+        Button:
+            text: "Close"
+            size_hint_y: None
+            height: "42dp"
+            background_normal: ""
+            background_down: ""
+            background_color: 0.30, 0.30, 0.34, 1
+            color: 1, 1, 1, 1
+            bold: True
+            on_release: root.dismiss()
+
 BoxLayout:
     orientation: "vertical"
     padding: [12, 10, 12, 10]
